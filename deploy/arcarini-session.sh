@@ -22,8 +22,13 @@ while [ "$i" -lt 20 ]; do
 done
 
 while true; do
-  cage -d -- /usr/local/bin/arcarini --fullscreen --config /etc/arcarini/config.json
-  code=$?
+  if command -v cage >/dev/null 2>&1; then
+    cage -d -- /usr/local/bin/arcarini --fullscreen --config /etc/arcarini/config.json
+    code=$?
+  else
+    SDL_VIDEODRIVER=kmsdrm /usr/local/bin/arcarini --fullscreen --config /etc/arcarini/config.json
+    code=$?
+  fi
   echo "cage saiu com $code" >&2
   if [ "$code" -eq 0 ]; then
     exit 0

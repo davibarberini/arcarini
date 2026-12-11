@@ -16,9 +16,10 @@ apt-get install -y \
   bluez \
   network-manager \
   pipewire-bin wireplumber alsa-utils \
-  cage \
   polkitd \
   seatd
+
+apt-get install -y cage || echo "cage ausente; o shell usa a tela direto pelo DRM"
 
 if apt-cache show cog >/dev/null 2>&1; then
   apt-get install -y cog
