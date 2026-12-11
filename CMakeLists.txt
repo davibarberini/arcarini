@@ -18,6 +18,7 @@ if(APPLE)
 endif()
 
 find_package(PkgConfig REQUIRED)
+find_package(Threads REQUIRED)
 pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
 pkg_check_modules(SDL2_IMAGE REQUIRED IMPORTED_TARGET SDL2_image)
 pkg_check_modules(SDL2_TTF REQUIRED IMPORTED_TARGET SDL2_ttf)
@@ -51,6 +52,7 @@ add_library(arcarini_core
   virtual-gamepad/VirtualGamepad.cpp
 )
 target_include_directories(arcarini_core PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/virtual-gamepad)
+target_link_libraries(arcarini_core PUBLIC Threads::Threads)
 target_compile_options(arcarini_core PRIVATE -Wall -Wextra -Wpedantic)
 
 add_executable(arcarini
