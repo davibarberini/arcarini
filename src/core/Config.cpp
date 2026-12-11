@@ -139,13 +139,12 @@ BrowserSettings resolveBrowser(BrowserSettings settings, const std::function<boo
     if (!exists(chromium[i])) continue;
     settings.command = chromium[i];
     if (settings.args.empty()) {
-      settings.args = {"--kiosk",
-                       "--app={url}",
+      settings.args = {"--app={url}",
+                       "--window-size=960,600",
                        "--noerrdialogs",
                        "--disable-infobars",
                        "--disable-session-crashed-bubble",
-                       "--autoplay-policy=no-user-gesture-required",
-                       "--start-fullscreen"};
+                       "--autoplay-policy=no-user-gesture-required"};
     }
     return settings;
   }

@@ -1,9 +1,13 @@
 #!/bin/sh
-# Abre uma URL em tela cheia no HDMI, sem Wayland.
+# Abre a URL numa janela, na tela que já está aberta.
 set -eu
 url="${1:-}"
 if [ -z "$url" ]; then
   echo "url ausente" >&2
+  exit 1
+fi
+if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+  echo "sem tela para o jogo. rode: sudo ./deploy/run.sh" >&2
   exit 1
 fi
 
@@ -19,24 +23,22 @@ if [ -z "$browser" ]; then
   exit 1
 fi
 
-set -- "$browser" \
-  --kiosk \
+profile=/tmp/arcarini-chromium
+mkdir -p "$profile/cache"
+chmod 777 "$profile" "$profile/cache" 2>/dev/null || true
+export HOME="$profile"
+export XDG_CONFIG_HOME="$profile"
+export XDG_CACHE_HOME="$profile/cache"
+
+exec "$browser" \
+  --app="$url" \
   --no-sandbox \
+  --user-data-dir="$profile" \
+  --window-size=960,540 \
+  --window-position=48,48 \
+  --disable-dev-shm-usage \
+  --autoplay-policy=no-user-gesture-required \
   --noerrdialogs \
   --disable-infobars \
   --disable-session-crashed-bubble \
-  --autoplay-policy=no-user-gesture-required \
-  --password-store=basic \
-  --disable-dev-shm-usage \
-  --start-fullscreen \
-  --app="$url"
-
-if [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; then
-  exec "$@"
-fi
-
-if ! command -v xinit >/dev/null 2>&1; then
-  echo "instale xinit" >&2
-  exit 1
-fi
-exec xinit "$@" -- :0 -nolisten tcp
+  --password-store=basic

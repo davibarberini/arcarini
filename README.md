@@ -1,6 +1,6 @@
 # Arcarini
 
-Shell de console em C++20 e SDL2. A tela lógica é 1280×720 e escala com vizinho mais próximo. No Mac a janela é redimensionável. No Orange Pi o processo abre em tela cheia no HDMI.
+Shell de console em C++20 e SDL2. A tela lógica é 1280×720 e escala com vizinho mais próximo. No Mac e no Orange Pi a janela é redimensionável.
 
 ## macOS
 
@@ -66,7 +66,7 @@ sudo ./deploy/install-deps.sh
 sudo ./deploy/run.sh
 ```
 
-O instalador compila em Release e copia a config para `/etc/arcarini/config.json`. O `run.sh` abre a interface na tela. Para sair dessa sessão, desligue pelo menu ou encerre o processo por outro terminal com `sudo killall arcarini`.
+O instalador compila em Release. O `run.sh` abre o menu numa janela. O jogo web abre outra janela. Fechar essa janela volta ao menu. Ctrl+Alt+Backspace, ou Ctrl+C no terminal, encerra a sessão e devolve o prompt.
 
 ## Controle de celular
 

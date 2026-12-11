@@ -26,7 +26,7 @@ for pkg in pipewire pipewire-bin wireplumber policykit-1 polkitd seatd cage; do
   fi
 done
 
-apt-get install -y -t bullseye xinit xserver-xorg ca-certificates libgl1-mesa-dri || echo "xinit ausente" >&2
+apt-get install -y -t bullseye xinit xserver-xorg openbox x11-xkb-utils ca-certificates libgl1-mesa-dri || echo "xinit ausente" >&2
 if apt-cache show chromium-browser >/dev/null 2>&1; then
   apt-get install -y -t bullseye chromium-browser || echo "chromium-browser ausente" >&2
 elif apt-cache show chromium >/dev/null 2>&1; then

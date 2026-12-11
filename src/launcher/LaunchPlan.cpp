@@ -58,6 +58,7 @@ std::optional<LaunchPlan> makeLaunchPlan(const GameManifest& game, const Browser
     plan.openUrl = url;
     plan.process.file = browser.command;
     plan.process.detach = browser.detach;
+    if (startsWith(url, "http://") || startsWith(url, "https://")) plan.process.cwd.clear();
     bool sawUrl = false;
     for (const auto& arg : browser.args) {
       const auto pos = arg.find("{url}");

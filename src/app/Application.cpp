@@ -10,6 +10,7 @@
 #include <SDL_ttf.h>
 
 #include <algorithm>
+#include <csignal>
 #include <cstdio>
 #include <cstring>
 #include <ctime>
@@ -22,6 +23,17 @@ namespace arcarini {
 namespace {
 
 std::int64_t nowMs() { return static_cast<std::int64_t>(SDL_GetTicks()); }
+
+volatile std::sig_atomic_t askedStop = 0;
+
+void onStopSignal(int sig) {
+  if (askedStop) {
+    std::signal(sig, SIG_DFL);
+    std::raise(sig);
+    return;
+  }
+  askedStop = 1;
+}
 
 std::filesystem::path executablePath(const std::string& argv0) {
 #if defined(__APPLE__)
@@ -67,8 +79,11 @@ int Application::run(const Cli& cli) {
     shutdown();
     return saved ? 0 : 1;
   }
+  std::signal(SIGINT, onStopSignal);
+  std::signal(SIGTERM, onStopSignal);
   running_ = true;
   while (running_) {
+    if (askedStop) break;
     const std::int64_t frameStart = nowMs();
     if (launcher_.phase() == LaunchController::Phase::Running) {
       pumpGame(frameStart);
