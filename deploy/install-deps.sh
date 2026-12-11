@@ -8,18 +8,22 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 export DEBIAN_FRONTEND=noninteractive
-apt-get update
+if ! apt-get update; then
+  echo "um repositório falhou; seguindo com os que responderam" >&2
+fi
 apt-get install -y \
   build-essential cmake pkg-config git \
   libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev \
   libsdl2-2.0-0 libsdl2-image-2.0-0 libsdl2-ttf-2.0-0 libsdl2-mixer-2.0-0 \
   bluez \
   network-manager \
-  pipewire-bin wireplumber alsa-utils \
-  polkitd \
-  seatd
+  alsa-utils
 
-apt-get install -y cage || echo "cage ausente; o shell usa a tela direto pelo DRM"
+for pkg in pipewire pipewire-bin wireplumber policykit-1 polkitd seatd cage; do
+  if apt-cache show "$pkg" >/dev/null 2>&1; then
+    apt-get install -y "$pkg" || echo "pulando $pkg" >&2
+  fi
+done
 
 if apt-cache show cog >/dev/null 2>&1; then
   apt-get install -y cog
@@ -43,7 +47,7 @@ done
 
 install -d -o arcarini -g arcarini /var/lib/arcarini /etc/arcarini
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
-cmake -S "$ROOT" -B "$ROOT/build" -DCMAKE_BUILD_TYPE=Release
+cmake -S "$ROOT" -B "$ROOT/build" -DCMAKE_BUILD_TYPE=Release -DARCARINI_TESTS=OFF
 cmake --build "$ROOT/build" -j"$(nproc)"
 cmake --install "$ROOT/build" --prefix /usr/local
 

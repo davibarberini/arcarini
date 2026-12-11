@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.16)
 project(arcarini VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -89,6 +89,8 @@ install(FILES config.json gamecontrollerdb.txt DESTINATION ${CMAKE_INSTALL_DATAD
 install(DIRECTORY games/ DESTINATION ${CMAKE_INSTALL_DATADIR}/arcarini/games
         PATTERN "signal/signal" EXCLUDE)
 
+option(ARCARINI_TESTS "Compila os testes" ON)
+if(ARCARINI_TESTS)
 enable_testing()
 include(FetchContent)
 FetchContent_Declare(
@@ -108,3 +110,4 @@ target_compile_definitions(arcarini_tests PRIVATE ARCARINI_SOURCE_DIR="${CMAKE_S
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 include(Catch)
 catch_discover_tests(arcarini_tests)
+endif()
