@@ -26,14 +26,13 @@ for pkg in pipewire pipewire-bin wireplumber policykit-1 polkitd seatd cage; do
   fi
 done
 
-if apt-cache show cog >/dev/null 2>&1; then
-  apt-get install -y -t bullseye cog
+apt-get install -y -t bullseye xinit xserver-xorg || echo "xinit ausente" >&2
+if apt-cache show chromium-browser >/dev/null 2>&1; then
+  apt-get install -y -t bullseye chromium-browser || echo "chromium-browser ausente" >&2
 elif apt-cache show chromium >/dev/null 2>&1; then
-  apt-get install -y -t bullseye chromium
-elif apt-cache show chromium-browser >/dev/null 2>&1; then
-  apt-get install -y -t bullseye chromium-browser
+  apt-get install -y -t bullseye chromium || echo "chromium ausente" >&2
 else
-  echo "instale cog ou chromium manualmente" >&2
+  echo "instale chromium-browser ou chromium" >&2
 fi
 
 if ! id arcarini >/dev/null 2>&1; then
@@ -55,6 +54,7 @@ cmake --install "$ROOT/build" --prefix /usr/local
 install -m 0644 "$ROOT/deploy/config.orangepi.json" /etc/arcarini/config.json
 install -m 0644 "$ROOT/gamecontrollerdb.txt" /etc/arcarini/gamecontrollerdb.txt
 install -m 0755 "$ROOT/deploy/arcarini-session.sh" /usr/local/bin/arcarini-session
+install -m 0755 "$ROOT/deploy/arcarini-browser.sh" /usr/local/bin/arcarini-browser
 install -m 0644 "$ROOT/deploy/arcarini.service" /etc/systemd/system/arcarini.service
 if [ -d /etc/polkit-1/rules.d ]; then
   install -m 0644 "$ROOT/deploy/49-arcarini.rules" /etc/polkit-1/rules.d/49-arcarini.rules

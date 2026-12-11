@@ -12,11 +12,9 @@
   "gamesDir": "/usr/local/share/arcarini/games",
   "fontPath": "",
   "browser": {
-    "command": "cog",
-    "args": ["-P", "drm", "{url}"],
+    "command": "/usr/local/bin/arcarini-browser",
+    "args": ["{url}"],
     "detach": false,
-    "env": {
-      "COG_PLATFORM_NAME": "drm"
-    }
+    "env": {}
   }
 }
