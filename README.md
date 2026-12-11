@@ -1,6 +1,6 @@
 # Arcarini
 
-Shell de console em C++20 e SDL2. A tela lógica é 1280×720 e escala com vizinho mais próximo. No Mac a janela é redimensionável. No Orange Pi o processo sobe em tela cheia dentro do `cage`.
+Shell de console em C++20 e SDL2. A tela lógica é 1280×720 e escala com vizinho mais próximo. No Mac a janela é redimensionável. No Orange Pi o processo abre em tela cheia no HDMI.
 
 ## macOS
 
@@ -59,24 +59,14 @@ Cada jogo é uma pasta em `games/<id>/` com `game.json` e `cover.png`.
 
 ## Orange Pi Zero 2W
 
-Debian ou Armbian ARM64, usuário `arcarini` no tty1, sem desktop.
+Debian ou Armbian ARM64, com o monitor no HDMI.
 
 ```sh
 sudo ./deploy/install-deps.sh
-sudo reboot
+sudo ./deploy/run.sh
 ```
 
-O script instala SDL2, BlueZ, NetworkManager, `cage` e `cog` (ou Chromium), compila em Release, copia a config de `deploy/config.orangepi.json` para `/etc/arcarini/config.json` e habilita `arcarini.service`. A sessão é `cage -d -s -- arcarini --fullscreen`.
-
-Reiniciar e desligar passam pelo polkit (`deploy/49-arcarini.rules`). `uinput` e os event devices ficam no grupo `input` (`deploy/99-arcarini-input.rules`).
-
-Boot silencioso, em `/boot/armbianEnv.txt` (ou a linha do kernel da imagem):
-
-```
-extraargs=quiet loglevel=3 console=tty1 vt.global_cursor_default=0
-```
-
-O instalador desativa `getty@tty1`. Não edite o bootloader se a placa ainda não sobe por serial.
+O instalador compila em Release e copia a config para `/etc/arcarini/config.json`. O `run.sh` abre a interface na tela. Para sair dessa sessão, desligue pelo menu ou encerre o processo por outro terminal com `sudo killall arcarini`.
 
 ## Controle de celular
 

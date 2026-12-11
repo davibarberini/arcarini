@@ -60,8 +60,7 @@ if [ -d /etc/udev/rules.d ]; then
 fi
 
 systemctl enable bluetooth.service NetworkManager.service || true
-systemctl disable getty@tty1.service || true
-systemctl mask getty@tty1.service || true
-systemctl daemon-reload
-systemctl enable arcarini.service
-echo "arcarini instalado. reinicie para subir o console no tty1."
+systemctl stop arcarini 2>/dev/null || true
+systemctl disable arcarini 2>/dev/null || true
+systemctl unmask getty@tty1.service 2>/dev/null || true
+echo "arcarini instalado. abra com: sudo ./deploy/run.sh"
