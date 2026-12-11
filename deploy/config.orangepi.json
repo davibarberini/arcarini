@@ -13,10 +13,10 @@
   "fontPath": "",
   "browser": {
     "command": "cog",
-    "args": ["{url}"],
+    "args": ["-P", "drm", "{url}"],
     "detach": false,
     "env": {
-      "COG_PLATFORM_WL_VIEW_FULLSCREEN": "1"
+      "COG_PLATFORM_NAME": "drm"
     }
   }
 }

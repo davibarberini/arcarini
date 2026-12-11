@@ -122,9 +122,15 @@ BrowserSettings resolveBrowser(BrowserSettings settings, const std::function<boo
   if (!settings.command.empty()) return settings;
   if (exists("cog")) {
     settings.command = "cog";
-    if (settings.args.empty()) settings.args = {"{url}"};
-    if (!settings.env.count("COG_PLATFORM_WL_VIEW_FULLSCREEN")) {
-      settings.env["COG_PLATFORM_WL_VIEW_FULLSCREEN"] = "1";
+    const char* wayland = std::getenv("WAYLAND_DISPLAY");
+    if (wayland != nullptr && wayland[0] != '\0') {
+      if (settings.args.empty()) settings.args = {"{url}"};
+      if (!settings.env.count("COG_PLATFORM_WL_VIEW_FULLSCREEN")) {
+        settings.env["COG_PLATFORM_WL_VIEW_FULLSCREEN"] = "1";
+      }
+    } else if (settings.args.empty()) {
+      settings.args = {"-P", "drm", "{url}"};
+      settings.env["COG_PLATFORM_NAME"] = "drm";
     }
     return settings;
   }

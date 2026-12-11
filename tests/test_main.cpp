@@ -98,9 +98,11 @@ TEST_CASE("config grava volume sem perder o navegador") {
 
 TEST_CASE("resolveBrowser escolhe cog, chromium ou open") {
   arcarini::BrowserSettings settings;
+  unsetenv("WAYLAND_DISPLAY");
   auto cog = arcarini::resolveBrowser(settings, [](const std::string& name) { return name == "cog"; }, false);
   REQUIRE(cog.command == "cog");
-  REQUIRE(cog.env["COG_PLATFORM_WL_VIEW_FULLSCREEN"] == "1");
+  REQUIRE(cog.env["COG_PLATFORM_NAME"] == "drm");
+  REQUIRE(cog.args.at(0) == "-P");
   auto chrome = arcarini::resolveBrowser(settings, [](const std::string& name) { return name == "chromium"; }, false);
   REQUIRE(chrome.command == "chromium");
   REQUIRE(chrome.args.size() > 2);
