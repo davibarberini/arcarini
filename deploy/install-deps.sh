@@ -60,6 +60,7 @@ fi
 
 systemctl enable bluetooth.service NetworkManager.service || true
 systemctl disable getty@tty1.service || true
+systemctl mask getty@tty1.service || true
 systemctl daemon-reload
 systemctl enable arcarini.service
 echo "arcarini instalado. reinicie para subir o console no tty1."

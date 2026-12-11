@@ -1,13 +1,30 @@
 #!/bin/sh
 # Sessão de quiosque. cage mostra uma janela por vez: o shell some enquanto o jogo ocupa a tela.
 set -u
-export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+uid=$(id -u)
+runtime="${XDG_RUNTIME_DIR:-/run/user/$uid}"
+if [ ! -d "$runtime" ]; then
+  mkdir -p "$runtime"
+  chmod 700 "$runtime"
+fi
+export XDG_RUNTIME_DIR="$runtime"
 export SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-wayland}"
 mkdir -p /var/lib/arcarini
+cd /var/lib/arcarini
+
+i=0
+while [ "$i" -lt 20 ]; do
+  if [ -e /dev/dri/card0 ] || [ -e /dev/dri/card1 ]; then
+    break
+  fi
+  i=$((i + 1))
+  sleep 1
+done
 
 while true; do
-  cage -d -s -- /usr/local/bin/arcarini --fullscreen --config /etc/arcarini/config.json
+  cage -d -- /usr/local/bin/arcarini --fullscreen --config /etc/arcarini/config.json
   code=$?
+  echo "cage saiu com $code" >&2
   if [ "$code" -eq 0 ]; then
     exit 0
   fi
@@ -26,4 +43,5 @@ while true; do
     kill "$watcher" 2>/dev/null || true
     wait "$watcher" 2>/dev/null || true
   fi
+  sleep 2
 done
