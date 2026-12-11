@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Ragdoll Sports</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #141210; color: #f4f0e6; font-family: ui-monospace, monospace; }
+  body { display: flex; align-items: center; justify-content: center; }
+  main { text-align: center; }
+  h1 { margin: 0; font-weight: 400; letter-spacing: 0.22em; font-size: 40px; color: #e8a317; }
+  .tag { margin-top: 14px; color: #787064; letter-spacing: 0.32em; }
+  canvas { margin-top: 28px; background: #1c1916; image-rendering: pixelated; }
+  #pad { margin-top: 18px; letter-spacing: 0.24em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RAGDOLL SPORTS</h1>
+  <div class="tag">WEB</div>
+  <canvas id="c" width="320" height="180"></canvas>
+  <div id="pad">SEM PAD</div>
+  <div class="tag">SEL+START</div>
+</main>
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const padLabel = document.getElementById("pad");
+let x = 150, y = 80;
+function frame() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  let pad = null;
+  for (const item of pads) if (item) pad = item;
+  padLabel.textContent = pad ? "PAD 0" + (pad.index + 1) : "SEM PAD";
+  if (pad) {
+    x += (pad.axes[0] || 0) * 4;
+    y += (pad.axes[1] || 0) * 4;
+    if (pad.buttons[14] && pad.buttons[14].pressed) x -= 3;
+    if (pad.buttons[15] && pad.buttons[15].pressed) x += 3;
+    if (pad.buttons[12] && pad.buttons[12].pressed) y -= 3;
+    if (pad.buttons[13] && pad.buttons[13].pressed) y += 3;
+  }
+  x = Math.max(12, Math.min(308, x));
+  y = Math.max(12, Math.min(168, y));
+  ctx.fillStyle = "#141210";
+  ctx.fillRect(0, 0, 320, 180);
+  ctx.fillStyle = "#e8a317";
+  ctx.fillRect(x - 14, y - 10, 28, 16);
+  ctx.fillRect(x - 6, y + 8, 8, 10);
+  ctx.fillRect(x + 8, y - 18, 8, 8);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[Unit]
+Description=Arcarini console
+After=systemd-user-sessions.service bluetooth.service NetworkManager.service
+Wants=bluetooth.service NetworkManager.service
+
+[Service]
+User=arcarini
+Group=arcarini
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+ExecStart=/usr/local/bin/arcarini-session
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

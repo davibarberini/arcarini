@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Luchada</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #141210; color: #f4f0e6; font-family: ui-monospace, monospace; }
+  body { display: flex; align-items: center; justify-content: center; }
+  main { text-align: center; }
+  h1 { margin: 0; font-weight: 400; letter-spacing: 0.22em; font-size: 40px; color: #e8a317; }
+  .tag { margin-top: 14px; color: #787064; letter-spacing: 0.32em; }
+  canvas { margin-top: 28px; background: #1c1916; image-rendering: pixelated; }
+  #pad { margin-top: 18px; letter-spacing: 0.24em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LUCHADA</h1>
+  <div class="tag">WEB</div>
+  <canvas id="c" width="320" height="180"></canvas>
+  <div id="pad">SEM PAD</div>
+  <div class="tag">SEL+START</div>
+</main>
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const padLabel = document.getElementById("pad");
+let x = 160, y = 90, flash = 0;
+function frame() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  let pad = null;
+  for (const item of pads) if (item) pad = item;
+  padLabel.textContent = pad ? "PAD 0" + (pad.index + 1) : "SEM PAD";
+  if (pad) {
+    x += (pad.axes[0] || 0) * 4;
+    y += (pad.axes[1] || 0) * 4;
+    if (pad.buttons[14] && pad.buttons[14].pressed) x -= 3;
+    if (pad.buttons[15] && pad.buttons[15].pressed) x += 3;
+    if (pad.buttons[12] && pad.buttons[12].pressed) y -= 3;
+    if (pad.buttons[13] && pad.buttons[13].pressed) y += 3;
+    if (pad.buttons[0] && pad.buttons[0].pressed) flash = 8;
+  }
+  if (flash > 0) flash -= 1;
+  x = Math.max(20, Math.min(300, x));
+  y = Math.max(24, Math.min(156, y));
+  ctx.fillStyle = "#141210";
+  ctx.fillRect(0, 0, 320, 180);
+  ctx.strokeStyle = "#3a342c";
+  ctx.strokeRect(24, 24, 272, 132);
+  ctx.fillStyle = flash ? "#f4f0e6" : "#e8a317";
+  ctx.fillRect(x - 16, y - 18, 32, 22);
+  ctx.fillRect(x - 22, y - 4, 10, 8);
+  ctx.fillRect(x + 12, y - 4, 10, 8);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

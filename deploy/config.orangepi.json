@@ -1,0 +1,22 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fullscreen": true,
+  "launchMode": "inprocess",
+  "httpPort": 8765,
+  "menuSounds": true,
+  "volume": 60,
+  "quitHoldMs": 1500,
+  "allowQuit": false,
+  "devEscapeQuits": false,
+  "gamesDir": "/usr/local/share/arcarini/games",
+  "fontPath": "",
+  "browser": {
+    "command": "cog",
+    "args": ["{url}"],
+    "detach": false,
+    "env": {
+      "COG_PLATFORM_WL_VIEW_FULLSCREEN": "1"
+    }
+  }
+}
