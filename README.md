@@ -53,7 +53,7 @@ Cada jogo é uma pasta em `games/<id>/` com `game.json` e `cover.png`.
 }
 ```
 
-`runtime` é `web`, `native` ou `command`. `entry` é a pasta estática, a URL, o binário ou o comando. Ragdoll Sports, Asterlite, Luchada e Fuzuê apontam para os jogos publicados. `signal` é um binário nativo gerado pelo CMake em `games/signal/signal`.
+`runtime` é `web`, `native` ou `command`. `entry` é a pasta estática, a URL, o binário ou o comando. Ragdoll Sports abre a pasta local, a versão leve. Asterlite, Luchada e Fuzuê apontam para os jogos publicados. `signal` é um binário nativo gerado pelo CMake em `games/signal/signal`.
 
 `config.json` escolhe o navegador. Com `command` vazio, o shell procura `cog` e depois Chromium. `{url}` vira o endereço local. `launchMode` `inprocess` esconde o shell e espera o jogo. `handoff` encerra o shell com código 42 e deixa o script de sessão no lugar.
 
